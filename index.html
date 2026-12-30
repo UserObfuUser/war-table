@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dawn of War 4 war table</title>
-<meta name="claude:search" content="A reference app for Warhammer 40,000: Dawn of War IV. Pick the faction you play, then see counters to each enemy faction's common openings, follow six build orders for your own faction into mid and late game, rank your units against any enemy unit, and read stat cards for all 64 playable units with veterancy tables. Bold faction colours, datasheet-style cards. Also known as a counter picker, matchup guide, build order guide or unit database.">
+<meta name="claude:search" content="A reference app for Warhammer 40,000: Dawn of War IV. Pick the faction you play, then see counters to each enemy faction's common openings, follow six build orders for your own faction into mid and late game, roll a dice for a random faction and strategy, rank your units against any enemy unit, and read stat cards for all 64 playable units with veterancy tables. Bold faction colours, datasheet-style cards. Also known as a counter picker, matchup guide, build order guide or unit database.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Saira+Condensed:wght@600;700;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f3f4f2,#121416);--card:light-dark(#fff,#1c1f22);--ink:light-dark(#17191c,#eceeea);--soft:light-dark(#565c61,#a9b0b3);--line:light-dark(#cfd3d0,#363b3f);--slab:#17191c;--f:#a3181f;--good:light-dark(#1f6b2b,#7fd08a);--bad:light-dark(#a3181f,#ff8f86)}
@@ -28,16 +28,18 @@ header p{color:#c5cacb;margin:4px 0 14px}
 #pick button:not([aria-pressed=true]) img{filter:saturate(.8) brightness(.85)}
 #pick button:hover img{filter:brightness(1.15)!important}#pick img{filter:brightness(1.12)}
 #pick [aria-pressed=true]::after{content:"Your faction";position:absolute;left:14px;top:12px;background:#fff;color:#17191c;font-weight:700;font-size:14px;padding:2px 8px}
-nav{background:var(--f)}nav .w{display:flex;overflow-x:auto}
+nav{background:var(--f)}nav .nv{display:flex}#tabs{display:flex;overflow-x:auto;flex:1}
+nav #dice{display:flex;align-items:center;gap:8px;background:#17191c;padding:4px 14px}#dice svg{width:36px;height:36px}#dice:hover svg{transform:rotate(-18deg) scale(1.1)}#dice svg{transition:transform .15s}
 nav button{flex:none;background:none;border:0;border-radius:0;color:#fff;font-weight:600;padding:12px 16px}
 nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+@media(max-width:760px){#dice span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}nav #dice{padding:4px 10px}}
 @media(max-width:560px){#pick{grid-template-columns:1fr 1fr}nav button{padding:12px 11px}}
 main{padding-block:26px 56px}
 </style>
 <div id="app" class="sm">
 <header><div class="w"><h1>Dawn of War 4 war table</h1><p>Pick the faction you are playing.</p></div>
 <div id="pick" role="group" aria-label="Your faction"></div></header>
-<nav><div class="w" role="tablist" id="tabs"></div></nav>
+<nav><div class="w nv"><div role="tablist" id="tabs"></div><button id="dice" title="Roll a random faction and strategy"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#fff" d="M24 3l19 10v22L24 45 5 35V13z"/><path fill="#c9cfcc" d="M24 24l19-11v22L24 45z"/><path fill="#e6e9e7" d="M5 13l19 11v21L5 35z"/><g fill="#17191c"><ellipse cx="24" cy="13.500" rx="3.600" ry="2.200"/><ellipse cx="11" cy="23" rx="2" ry="2.800"/><ellipse cx="18" cy="35" rx="2" ry="2.800"/><ellipse cx="30" cy="27.500" rx="2" ry="2.800"/><ellipse cx="37.500" cy="24" rx="2" ry="2.800"/><ellipse cx="30" cy="37" rx="2" ry="2.800"/><ellipse cx="37.500" cy="33" rx="2" ry="2.800"/></g></svg><span>Random</span></button></div></nav>
 <main class="w">
 <style>
 .foe{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
@@ -128,6 +130,13 @@ footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px}f
 <footer class="w"><p>Stats are Skirmish values for Patch 2 (December 17, 2026), from <a href="https://dawnofwar4.wikitactics.com/units/">WikiTactics</a> and <a href="https://dow4codex.wiki/units">DoW4 Codex</a>. Openings, timings and matchup plans draw on <a href="https://dow4tactics.wiki/counters-and-matchups">DoW4 Tactics</a>, <a href="https://outputlag.com/guides/dawn-of-war-4-build-orders/">Output Lag</a>, <a href="https://dawnofwar4tools.com/build-orders">DoW4 Tools</a> and <a href="https://allthings.how/dawn-of-war-4-counters/">AllThings.How</a>. Unit picks come from the damage calculation. Veterancy bonuses are from <a href="https://dawnofwar4.wikitactics.com/mechanics/combat/">WikiTactics</a>, which doesn't say if the damage bonus covers both shooting and melee; this app applies it to both. Early, mid and late are this app's own grouping.</p><p>Unofficial fan reference, not affiliated with Games Workshop, KING Art or Deep Silver. Faction and commander pictures are screenshots from the game and belong to their owners.</p></footer>
 </div>
 <dialog id="dl" aria-label="Unit card"><div id="dc"></div><button id="x">Close</button></dialog>
+<style>
+#rl{width:min(520px,calc(100vw - 24px));text-align:center}#rl .art{height:230px;background:#17191c;position:relative;overflow:hidden;border-bottom:8px solid var(--f)}#rl .art img{width:100%;height:100%;object-fit:cover;display:block}
+#rl .die{position:absolute;right:14px;top:14px;width:64px;height:64px}#rl .die svg{width:100%;height:100%;filter:drop-shadow(0 3px 5px #000)}#rl.go .die svg{animation:rl .45s linear infinite}@keyframes rl{50%{transform:rotate(180deg) scale(1.25)}to{transform:rotate(360deg)}}
+#rl .tx{padding:18px 20px 8px}#rl h2{color:light-dark(var(--f),#fff)}#rl h3{margin:6px 0 12px}#rl .cb{margin-bottom:10px}#rl.go .af{visibility:hidden}
+#rl .bt{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 20px}#rl .bt button{flex:1 1 140px;border:2px solid var(--f);background:none;font-weight:600}#rl .bt #go{background:var(--f);color:#fff}
+</style>
+<dialog id="rl" aria-label="Random strategy"><div class="art"><img id="ra" alt=""><div class="die"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#fff" d="M24 3l19 10v22L24 45 5 35V13z"/><path fill="#c9cfcc" d="M24 24l19-11v22L24 45z"/><path fill="#e6e9e7" d="M5 13l19 11v21L5 35z"/><g fill="#17191c"><ellipse cx="24" cy="13.500" rx="3.600" ry="2.200"/><ellipse cx="11" cy="23" rx="2" ry="2.800"/><ellipse cx="18" cy="35" rx="2" ry="2.800"/><ellipse cx="30" cy="27.500" rx="2" ry="2.800"/><ellipse cx="37.500" cy="24" rx="2" ry="2.800"/><ellipse cx="30" cy="37" rx="2" ry="2.800"/><ellipse cx="37.500" cy="33" rx="2" ry="2.800"/></g></svg></div></div><div class="tx" aria-live="polite"><h2 id="rf"></h2><h3 id="rn"></h3><div class="af" id="rc"></div></div><div class="bt"><button id="go">Show me the plan</button><button id="again">Roll again</button><button id="shut">Close</button></div></dialog>
 <script>
 {
 const U=[{"n":"Assault Intercessor Squad","f":"sm","hp":1700,"a":4,"rd":35,"md":77.5,"role":"Melee Infantry","ra":1,"ma":2,"inv":0,"rg":40,"sp":5.5,"mo":5,"rq":400,"bt":15,"pop":5,"up":32,"w":"Heavy Bolt Pistol","at":"Chapel Barracks","c":"I","st":"E"},
@@ -479,8 +488,21 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.e){S.e=S.v=d.e;view();save();document.querySelector(`[data-e=${d.e}]`).focus({preventScroll:true})}
  else if(d.b){S.bo[S.f]=+d.b;S.v=b.closest('#bv')?FK.find(f=>b.classList.contains(f)):OV[S.f][+d.b][0];view();save();document.querySelector(`#${S.tab=='strat'?'sl':'bl'} [data-b="${d.b}"]`).focus({preventScroll:true});const t=$(S.tab=='strat'?'sd':'bd');if(innerWidth<=700||b.closest('#bv'))t.scrollIntoView({block:'start'})}
  else if(d.v){const c=b.closest('.ds'),k=c.dataset.k,u=G[c.dataset.n];S[k]=d.v;save();const h=c.parentNode;c.outerHTML=sheet(u,k);h.querySelector(`[data-v=${d.v}]`).focus({preventScroll:true});if(k=='v'&&S.tab=='mine'&&h.id=='dc')view()}
- else if(d.u){if(S.tab=='open'&&!b.closest('dialog'))S.v=S.e;if(S.tab=='mine'&&!b.closest('dialog')&&!b.closest('.ds')){S.mu[S.f]=d.u;view();save();if(innerWidth<=820)$('mc').scrollIntoView({block:'start'})}else{$('dc').innerHTML=sheet(G[d.u]);$('dl').showModal();$('dl').scrollTop=0}}
+ else if(d.u){if(S.tab=='open'&&!b.closest('dialog'))S.v=S.e;if(b.closest('#rl'))$('rl').close();if(S.tab=='mine'&&!b.closest('dialog')&&!b.closest('.ds')){S.mu[S.f]=d.u;view();save();if(innerWidth<=820)$('mc').scrollIntoView({block:'start'})}else{$('dc').innerHTML=sheet(G[d.u]);$('dl').showModal();$('dl').scrollTop=0}}
+ else if(b.id=='dice'||b.id=='again')roll();
+ else if(b.id=='shut')$('rl').close();
+ else if(b.id=='go'){$('rl').close();S.tab='strat';draw();$('sd').scrollIntoView({block:'start'})}
  else if(b.id=='x')$('dl').close()});
+// Dice: any faction with any of its six strategies, never the same result twice in a row
+let tick=0;
+function roll(){clearInterval(tick);const d=$('rl'),show=(f,i)=>{d.className=f+' go';$('ra').src=ART[f][0];$('ra').style.objectPosition=ART[f][1];$('rf').textContent=FN[f];$('rn').textContent=BO[f][i].n},rnd=()=>[FK[Math.floor(Math.random()*4)],Math.floor(Math.random()*6)];
+ let f,i;do[f,i]=rnd();while(f==S.f&&i==cur());
+ const land=()=>{clearInterval(tick);S.f=f;S.bo[f]=i;if(S.e==f)S.e=FK.find(x=>x!=f);S.v=OV[f][i][0];draw();show(f,i);d.classList.remove('go');$('rc').innerHTML=cbox(i);$('go').disabled=false};
+ $('go').disabled=true;if(!d.open)d.showModal();
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return land();
+ let n=0;show(...rnd());tick=setInterval(()=>{if(++n>10)land();else show(...rnd())},90)}
+$('rl').addEventListener('close',()=>{if(tick)clearInterval(tick)});
+$('rl').addEventListener('click',e=>{if(e.target==$('rl'))$('rl').close()});
 $('dl').addEventListener('click',e=>{if(e.target==$('dl'))$('dl').close()});
 $('eu').onchange=e=>{S.eu=e.target.value;view();save()};$('es').onchange=e=>{S.es=e.target.value;view();save()};
 $('q').oninput=e=>{S.q=e.target.value;view();save()};$('ms').onchange=e=>{S.ms=e.target.value;view();save()};
