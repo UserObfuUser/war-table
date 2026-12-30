@@ -7,7 +7,8 @@ A counter picker and unit reference for Warhammer 40,000: Dawn of War IV.
 Pick the faction you are playing, then:
 
 - **Beat their opening:** what to scout, when it hits and what to build against it
-- **Openings:** six build orders for your own faction, step by step
+- **Openings:** six build orders for your own faction, step by step, with the best pick for each matchup
+- **Full game strats:** each opening carried through mid and late game
 - **Beat one unit:** your units ranked against any enemy unit
 - **My units:** stat cards for all 64 playable units, with veterancy ranks 1 to 10
 - **How damage works:** armour, armour penetration and saves
