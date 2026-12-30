@@ -20,10 +20,11 @@ button{cursor:pointer}:focus-visible{outline:3px solid light-dark(#0a62d0,#7fb7f
 <style>
 header{background:var(--slab);color:#fff;padding-block:18px 0}
 header p{color:#c5cacb;margin:4px 0 14px}
-#pick{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+#pick{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding-block:5px;background:#d5d9d6}
+#pick .sm b{color:#ff7a70}#pick .ork b{color:#9be36b}#pick .nec b{color:#4fe8cf}#pick .am b{color:#ffa552}
 #pick button{position:relative;border:0;border-radius:0;padding:0;background:var(--f);color:#fff;height:clamp(150px,24vw,290px);overflow:hidden;text-align:left}
 #pick img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#pick b{position:absolute;left:0;right:0;bottom:0;padding:22px 14px 10px;font:700 clamp(20px,2.4vw,28px)/1 "Saira Condensed","Arial Narrow",sans-serif;background:linear-gradient(transparent,#000b)}
+#pick b{position:absolute;left:0;right:0;bottom:0;padding:22px 14px 10px;font:700 clamp(20px,2.4vw,28px)/1 "Saira Condensed","Arial Narrow",sans-serif;background:linear-gradient(transparent,#000c 55%);text-shadow:0 2px 4px #000}
 #pick button:not([aria-pressed=true]) img{filter:saturate(.8) brightness(.85)}
 #pick button:hover img{filter:brightness(1.15)!important}#pick img{filter:brightness(1.12)}
 #pick [aria-pressed=true]::after{content:"Your faction";position:absolute;left:14px;top:12px;background:#fff;color:#17191c;font-weight:700;font-size:14px;padding:2px 8px}
