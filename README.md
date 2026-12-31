@@ -11,6 +11,7 @@ Pick the faction you are playing, then:
 - **Full game strats:** each opening carried through mid and late game
 - **Random:** pick who you are facing and roll the dice for a strategy that suits the matchup
 - **Beat one unit:** your units ranked against any enemy unit
+- **1v1:** pick two units and see who wins
 - **My units:** stat cards for all 64 playable units, with veterancy ranks 1 to 10
 - **How damage works:** armour, armour penetration and saves
 
